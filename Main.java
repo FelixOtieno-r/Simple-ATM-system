@@ -1,10 +1,11 @@
+import java.math.BigDecimal;
 import java.util.Scanner;
 
 
 public class Main {
     public static void main(String[] args){
         Scanner input = new Scanner(System.in);
-        BankAccount account = new BankAccount(50000, "1234");
+        BankAccount account = new BankAccount(new BigDecimal("50000.00"), "1234");
 
         boolean authenticated = false;
         for (int attempts = 3; attempts > 0; attempts --){
@@ -50,7 +51,7 @@ public class Main {
                 case 2:
                     System.out.print("Enter the amount to deposit: ");
                     if (input.hasNextDouble()){
-                        double depositAmount = input.nextDouble();
+                        BigDecimal depositAmount = new BigDecimal(input.nextLine());
                         input.nextLine();
 
                         if (account.deposit(depositAmount)){
@@ -64,7 +65,7 @@ public class Main {
                 case 3:
                     System.out.print("Enter the amount to withdraw: ");
                     if (input.hasNextDouble()){
-                        double withdrawAmount = input.nextDouble();
+                        BigDecimal withdrawAmount = new BigDecimal(input.nextLine());
                         input.nextLine();
 
                         if (account.withdraw(withdrawAmount)){
