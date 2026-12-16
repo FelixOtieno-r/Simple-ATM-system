@@ -1,10 +1,11 @@
-
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 public class BankAccount {
-    private double balance;
+    private BigDecimal balance;
     private String pin;
 
-    public BankAccount(double initialBalance, String pin) {
+    public BankAccount(BigDecimal initialBalance, String pin) {
         this.balance = initialBalance;
         this.pin = pin;
     }
@@ -13,26 +14,26 @@ public class BankAccount {
         return this.pin.equals(inputPin);
     }
 
-    public double getBalance(){
+    public BigDecimal getBalance(){
         return balance;
     }
 
-    public boolean deposit(double amount){
-        if (amount <= 0) {
+    public boolean deposit(BigDecimal amount){
+        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
             return false; // Invalid deposit amount
         }
-        balance += amount;
+        balance = balance.add(amount).setScale(2, RoundingMode.HALF_UP);
         return true;
     }
-    
-    public boolean withdraw (double amount){
-        if ( amount <= 0){
+
+    public boolean withdraw (BigDecimal amount){
+        if (amount.compareTo(BigDecimal.ZERO) <= 0){
             return false; // Invalid withdrawal amount
         }
-        if (amount > balance) {
+        if (amount.compareTo(balance) > 0) {
             return false; // Insufficient funds
         }
-        balance -= amount;
+        balance = balance.subtract(amount).setScale(2, RoundingMode.HALF_UP);
         return true;
       
     }
