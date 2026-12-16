@@ -85,18 +85,45 @@ public class SimpleATM {
 
             switch (choice) {
                 case 1:
+                    System.out.printf("Your current balance is: $%.2f%n", account.getBalance());
                     break;
                 case 2:
+                    System.out.println("Enter the amount to deposit: ");
+                    if (input.hasNextDouble()){
+                        double depositAmount = input.nextDouble();
+                        input.nextLine();
+
+                        if (account.deposit(depositAmount)){
+                            System.out.printf("Deposited: %.2f.New Balance: %.2f%n", depositAmount, account.getBalance());
+                        }
+                    } else {
+                        System.out.println("Invalid amount. Please enter a valid number.");
+                        input.nextLine(); // Consume invalid input
+                    }
                     break;
                 case 3:
+                    System.out.println("Enter the amount to withdraw: ");
+                    if (input.hasNextDouble()){
+                        double withdrawAmount = input.nextDouble();
+                        input.nextLine();
+
+                        if (account.withdraw(withdrawAmount)){
+                            System.out.printf("Withdrew: %.2f. New Balance: %.2f%n", withdrawAmount, account.getBalance());
+                        }
+                    } else {
+                        System.out.println("Invalid amount. Please enter a valid number.");
+                        input.nextLine(); // Consume invalid input
+                    }
                     break;
                 case 4:
+                    running = false;
+                    System.out.println("Thank you for using the ATM. Goodbye!");
                     break;
                 default:
                     System.out.println("Invalid option. Please choose a number between 1 and 4.");
             }
         }
-        
+
         input.close();
     }
 }
