@@ -1,47 +1,7 @@
 import java.util.Scanner;
 
-class BankAccount {
-    private double balance;
-    private String pin;
 
-    public BankAccount(double initialBalance, String pin) {
-        this.balance = initialBalance;
-        this.pin = pin;
-    }
-
-    public boolean verifyPin(String inputPin) {
-        return this.pin.equals(inputPin);
-    }
-
-    public double getBalance(){
-        return balance;
-    }
-
-    public boolean deposit(double amount){
-        if (amount <= 0) {
-            System.out.println("Deposit amount must be greater than zero.");
-            return false;
-        }
-        balance += amount;
-        return true;
-    }
-    
-    public boolean withdraw (double amount){
-        if ( amount <= 0){
-            System.out.println("Withrawal amount must be greater than zero");
-            return false;
-        }
-        if (amount > balance) {
-            System.out.println("Insufficient funds.");
-            return false;
-        }
-        balance -= amount;
-        return true;
-      
-    }
-}
-
-public class SimpleATM {
+public class Main {
     public static void main(String[] args){
         Scanner input = new Scanner(System.in);
         BankAccount account = new BankAccount(50000, "1234");
@@ -76,10 +36,10 @@ public class SimpleATM {
 
             if( input.hasNextInt()){
                 choice = input.nextInt();
-                input.nextLine(); // Consume newline
+                input.nextLine(); 
             } else {
                 System.out.println("Invalid input. Please enter a number between 1 and 4.");
-                input.nextLine(); // Consume invalid input
+                input.nextLine(); 
                 continue;
             }
 
@@ -98,7 +58,7 @@ public class SimpleATM {
                         }
                     } else {
                         System.out.println("Invalid amount. Please enter a valid number.");
-                        input.nextLine(); // Consume invalid input
+                        input.nextLine();
                     }
                     break;
                 case 3:
