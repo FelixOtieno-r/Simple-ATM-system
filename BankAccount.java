@@ -1,5 +1,5 @@
 import java.math.BigDecimal;
-import java.math.RoundingMode;
+
 
 public class BankAccount {
     private BigDecimal balance;
@@ -26,21 +26,21 @@ public class BankAccount {
     }
 
     public boolean deposit(BigDecimal amount){
-        if (amount.compareTo(BigDecimal.ZERO) <= 0) {
+        if (!isValidAmount(amount)) {
             return false; // Invalid deposit amount
         }
-        balance = balance.add(amount).setScale(2, RoundingMode.HALF_UP);
+        balance = balance.add(amount);
         return true;
     }
 
     public boolean withdraw (BigDecimal amount){
-        if (amount.compareTo(BigDecimal.ZERO) <= 0){
+        if (!isValidAmount(amount)) {
             return false; // Invalid withdrawal amount
         }
         if (amount.compareTo(balance) > 0) {
             return false; // Insufficient funds
         }
-        balance = balance.subtract(amount).setScale(2, RoundingMode.HALF_UP);
+        balance = balance.subtract(amount);
         return true;
       
     }
