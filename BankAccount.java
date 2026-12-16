@@ -3,7 +3,7 @@ import java.math.RoundingMode;
 
 public class BankAccount {
     private BigDecimal balance;
-    private String pin;
+    final private String pin;
 
     public BankAccount(BigDecimal initialBalance, String pin) {
         this.balance = initialBalance;
@@ -12,6 +12,13 @@ public class BankAccount {
 
     public boolean verifyPin(String inputPin) {
         return this.pin.equals(inputPin);
+    }
+
+    public static boolean isValidAmount(BigDecimal amount){
+        return amount != null 
+            && amount.compareTo(BigDecimal.ZERO) > 0 
+            && amount.stripTrailingZeros().scale() <= 2;
+
     }
 
     public BigDecimal getBalance(){
