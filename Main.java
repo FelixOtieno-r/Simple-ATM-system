@@ -3,6 +3,17 @@ import java.util.Scanner;
 
 
 public class Main {
+
+    // Validates and reads a BigDecimal amount from user input
+    private static BigDecimal readAmount(Scanner input) {
+        String text = input.nextLine().trim();
+        
+        try {
+            return new BigDecimal(text);
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
     public static void main(String[] args){
         Scanner input = new Scanner(System.in);
         BankAccount account = new BankAccount(new BigDecimal("50000.00"), "1234");
@@ -23,6 +34,7 @@ public class Main {
             input.close();
             return;
         }
+
 
         boolean running = true;
         while( running ){
@@ -46,34 +58,30 @@ public class Main {
 
             switch (choice) {
                 case 1:
-                    System.out.printf("Your current balance is: $%.2f%n", account.getBalance());
+                    System.out.println("Your current balance is: KES " + account.getBalance());
                     break;
                 case 2:
                     System.out.print("Enter the amount to deposit: ");
-                    if (input.hasNextDouble()){
-                        BigDecimal depositAmount = new BigDecimal(input.nextLine());
+                    BigDecimal depositAmount = readAmount(input);
+                    if (depositAmount == null) {
+                        System.out.println("Invalid amount. Please enter a valid number.");
                         input.nextLine();
-
+                    } else {
                         if (account.deposit(depositAmount)){
                             System.out.printf("Deposited: %.2f.New Balance: %.2f%n", depositAmount, account.getBalance());
                         }
-                    } else {
-                        System.out.println("Invalid amount. Please enter a valid number.");
-                        input.nextLine();
                     }
                     break;
                 case 3:
                     System.out.print("Enter the amount to withdraw: ");
-                    if (input.hasNextDouble()){
-                        BigDecimal withdrawAmount = new BigDecimal(input.nextLine());
+                    BigDecimal withdrawAmount = readAmount(input);
+                    if (withdrawAmount == null) {
+                        System.out.println("Invalid amount. Please enter a valid number.");
                         input.nextLine();
-
+                    } else {
                         if (account.withdraw(withdrawAmount)){
                             System.out.printf("Withdrew: %.2f. New Balance: %.2f%n", withdrawAmount, account.getBalance());
                         }
-                    } else {
-                        System.out.println("Invalid amount. Please enter a valid number.");
-                        input.nextLine(); // Consume invalid input
                     }
                     break;
                 case 4:
