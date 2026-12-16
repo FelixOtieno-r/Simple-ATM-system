@@ -48,7 +48,7 @@ public class Main {
                     System.out.printf("Your current balance is: $%.2f%n", account.getBalance());
                     break;
                 case 2:
-                    System.out.println("Enter the amount to deposit: ");
+                    System.out.print("Enter the amount to deposit: ");
                     if (input.hasNextDouble()){
                         double depositAmount = input.nextDouble();
                         input.nextLine();
@@ -62,7 +62,7 @@ public class Main {
                     }
                     break;
                 case 3:
-                    System.out.println("Enter the amount to withdraw: ");
+                    System.out.print("Enter the amount to withdraw: ");
                     if (input.hasNextDouble()){
                         double withdrawAmount = input.nextDouble();
                         input.nextLine();
