@@ -17,7 +17,7 @@ public class Main {
     public static void main(String[] args){
         Scanner input = new Scanner(System.in);
         BankAccount account = new BankAccount(new BigDecimal("50000.00"), "1234");
-
+        
         boolean authenticated = false;
         for (int attempts = 3; attempts > 0; attempts --){
             System.out.println("Enter your 4-digit pin: ");
@@ -88,7 +88,15 @@ public class Main {
                     }
                     break;
                 case 4:
-                    System.out.println("Show mini statement");
+                    System.out.println("        Transaction History     ");
+                    
+                    if (Transaction.transactions.isEmpty()){
+                        System.out.println("No transaction history found.");
+                    } else {
+                        for (Transaction t : Transaction.transactions){
+                            System.out.println(t);
+                        }
+                    }
                     break;
 
                 case 5:

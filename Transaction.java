@@ -6,7 +6,7 @@ public class Transaction {
     private BigDecimal amount;
     private BigDecimal balanceAfter;
     
-    static ArrayList<String> transactions = new ArrayList<>();
+    static ArrayList<Transaction> transactions = new ArrayList<>();
 
 
     public Transaction(String type, BigDecimal amount, BigDecimal balanceAfter) {
