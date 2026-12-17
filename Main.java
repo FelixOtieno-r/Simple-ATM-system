@@ -42,7 +42,8 @@ public class Main {
             System.out.println("1. Check Balance");
             System.out.println("2. Deposit");
             System.out.println("3. Withdraw");
-            System.out.println("4. Exit");
+            System.out.println("4. Mini Statement");
+            System.out.println("5. Exit");
             System.out.print("Choose an option: ");
 
             int choice;
@@ -68,6 +69,7 @@ public class Main {
                         input.nextLine();
                     } else {
                         if (account.deposit(depositAmount)){
+                            Transaction.transactions.add(new Transaction("Deposit", depositAmount, account.getBalance()));
                             System.out.printf("Deposited: %.2f.New Balance: %.2f%n", depositAmount, account.getBalance());
                         }
                     }
@@ -80,11 +82,16 @@ public class Main {
                         input.nextLine();
                     } else {
                         if (account.withdraw(withdrawAmount)){
+                            Transaction.transactions.add(new Transaction("Withdrawal", withdrawAmount, account.getBalance()));
                             System.out.printf("Withdrew: %.2f. New Balance: %.2f%n", withdrawAmount, account.getBalance());
                         }
                     }
                     break;
                 case 4:
+                    System.out.println("Show mini statement");
+                    break;
+
+                case 5:
                     running = false;
                     System.out.println("Thank you for using the ATM. Goodbye!");
                     break;
