@@ -1,4 +1,5 @@
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,7 +9,11 @@ public class BankAccount {
     private final List<Transaction> history = new ArrayList<>();
 
     public BankAccount(BigDecimal initialBalance, String pin) {
-        this.balance = initialBalance;
+        // Ensure the initial balance is not negative.
+        if (initialBalance == null || initialBalance.compareTo(BigDecimal.ZERO) < 0) {
+            throw new IllegalArgumentException("Initial balance cannot be negative.");
+        }
+        this.balance = initialBalance.setScale(2, RoundingMode.HALF_UP); // Ensure two decimal places
         this.pin = pin;
     }
 
