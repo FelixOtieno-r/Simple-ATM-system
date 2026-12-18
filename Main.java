@@ -72,7 +72,6 @@ public class Main {
                     BigDecimal depositAmount = readAmount(input);
                     if (depositAmount == null) {
                         System.out.println("Invalid amount. Please enter a valid number.");
-                        input.nextLine();
                     } else {
                         if (account.deposit(depositAmount)){
                             Transaction.transactions.add(new Transaction(TransactionType.DEPOSIT, depositAmount, account.getBalance()));
@@ -88,7 +87,6 @@ public class Main {
                     BigDecimal withdrawAmount = readAmount(input);
                     if (withdrawAmount == null) {
                         System.out.println("Invalid amount. Please enter a valid number.");
-                        input.nextLine();
                     } else {
                         if (account.withdraw(withdrawAmount)){
                             Transaction.transactions.add(new Transaction(TransactionType.WITHDRAWAL, withdrawAmount, account.getBalance()));
