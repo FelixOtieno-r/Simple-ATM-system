@@ -15,10 +15,13 @@ public class Main {
             return null;
         }
     }
+
+
     public static void main(String[] args){
         Scanner input = new Scanner(System.in);
         BankAccount account = new BankAccount(new BigDecimal("50000.00"), "1234");
         
+        // Verify PIN with a maximum of 3 attempts
         boolean authenticated = false;
         for (int attempts = 3; attempts > 0; attempts --){
             System.out.println("Enter your 4-digit pin: ");
@@ -29,7 +32,7 @@ public class Main {
             }
             System.out.println("Incorrect pin. Attempts remaining: " + (attempts - 1));
         }
-        
+        // If the user fails to authenticate after 3 attempts, exit the program. The ATM card is considered locked.
         if (!authenticated){
             System.out.println("Too many incorrect attempts. Card locked.");
             input.close();
@@ -72,6 +75,8 @@ public class Main {
                         if (account.deposit(depositAmount)){
                             Transaction.transactions.add(new Transaction(TransactionType.DEPOSIT, depositAmount, account.getBalance()));
                             System.out.printf("Deposited: %.2f.New Balance: %.2f%n", depositAmount, account.getBalance());
+                        } else {
+                            System.out.println("Invalid deposit amount. Please enter a positive number with up to two decimal places.");
                         }
                     }
                     break;
@@ -85,6 +90,8 @@ public class Main {
                         if (account.withdraw(withdrawAmount)){
                             Transaction.transactions.add(new Transaction(TransactionType.WITHDRAWAL, withdrawAmount, account.getBalance()));
                             System.out.printf("Withdrew: %.2f. New Balance: %.2f%n", withdrawAmount, account.getBalance());
+                        } else {
+                            System.out.println("Invalid withdrawal amount or insufficient funds. Please enter a positive number that does not exceed your current balance.");
                         }
                     }
                     break;
