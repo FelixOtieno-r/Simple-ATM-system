@@ -57,7 +57,7 @@ public class Main {
                 choice = input.nextInt();
                 input.nextLine(); 
             } else {
-                System.out.println("Invalid input. Please enter a number between 1 and 4.");
+                System.out.println("Invalid input. Please enter a number between 1 and 5.");
                 input.nextLine(); 
                 continue;
             }
@@ -74,7 +74,7 @@ public class Main {
                         System.out.println("Invalid amount. Please enter a valid number.");
                     } else {
                         if (account.deposit(depositAmount)){
-                            System.out.printf("Deposited: %.2f.New Balance: %.2f%n", depositAmount, account.getBalance());
+                            System.out.printf("Deposited: KES %.2f. New Balance: KES %.2f%n", depositAmount, account.getBalance());
                         } else {
                             System.out.println("Invalid deposit amount. Please enter a positive number with up to two decimal places.");
                         }
@@ -88,7 +88,7 @@ public class Main {
                         System.out.println("Invalid amount. Please enter a valid number.");
                     } else {
                         if (account.withdraw(withdrawAmount)){
-                            System.out.printf("Withdrew: %.2f. New Balance: %.2f%n", withdrawAmount, account.getBalance());
+                            System.out.printf("Withdrew: KES %.2f. New Balance: KES %.2f%n", withdrawAmount, account.getBalance());
                         } else {
                             System.out.println("Invalid withdrawal amount or insufficient funds. Please enter a positive number that does not exceed your current balance.");
                         }
@@ -97,7 +97,7 @@ public class Main {
 
                 case 4:
                     System.out.println("        Transaction History     ");
-                    List<Transaction> recent = account.getLastTransaction(5);
+                    List<Transaction> recent = account.getLastTransactions(5);
                     if (recent.isEmpty()){
                         System.out.println("No transactions yet.");
                     } else {
@@ -112,7 +112,7 @@ public class Main {
                     System.out.println("Thank you for using the ATM. Goodbye!");
                     break;
                 default:
-                    System.out.println("Invalid option. Please choose a number between 1 and 4.");
+                    System.out.println("Invalid option. Please choose a number between 1 and 5.");
             }
         }
 

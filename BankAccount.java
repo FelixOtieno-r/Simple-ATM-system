@@ -4,7 +4,7 @@ import java.util.List;
 
 public class BankAccount {
     private BigDecimal balance;
-    final private String pin;
+    private final String pin;
     private final List<Transaction> history = new ArrayList<>();
 
     public BankAccount(BigDecimal initialBalance, String pin) {
@@ -49,7 +49,7 @@ public class BankAccount {
       
     }
 
-    public List<Transaction> getLastTransaction(int count){
+    public List<Transaction> getLastTransactions(int count){
         int start = Math.max(0, history.size() - count);
         return new ArrayList<>(history.subList(start, history.size())); // Outside code shouldn't modify the history
     }
