@@ -32,26 +32,23 @@ public class BankAccount {
         return balance;
     }
 
-    public boolean deposit(BigDecimal amount){
+    public void deposit(BigDecimal amount) throws InvalidAmountException {
         if (!isValidAmount(amount)) {
-            return false; // Invalid deposit amount
+            throw new InvalidAmountException("Invalid deposit amount.");
         }
         balance = balance.add(amount);
         history.add(new Transaction(TransactionType.DEPOSIT, amount, balance));
-        return true;
     }
 
-    public boolean withdraw (BigDecimal amount){
+    public void withdraw (BigDecimal amount) throws InvalidAmountException, InsufficientFundsException {
         if (!isValidAmount(amount)) {
-            return false; // Invalid withdrawal amount
+            throw new InvalidAmountException("Invalid withdrawal amount.");
         }
         if (amount.compareTo(balance) > 0) {
-            return false; // Insufficient funds
+            throw new InsufficientFundsException("Insufficient funds for withdrawal.");
         }
         balance = balance.subtract(amount);
-        history.add(new Transaction(TransactionType.WITHDRAWAL, amount, balance));
-        return true;
-      
+        history.add(new Transaction(TransactionType.WITHDRAWAL, amount, balance));      
     }
 
     public List<Transaction> getLastTransactions(int count){
