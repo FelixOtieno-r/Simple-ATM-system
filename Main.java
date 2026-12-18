@@ -74,7 +74,6 @@ public class Main {
                         System.out.println("Invalid amount. Please enter a valid number.");
                     } else {
                         if (account.deposit(depositAmount)){
-                            Transaction.transactions.add(new Transaction(TransactionType.DEPOSIT, depositAmount, account.getBalance()));
                             System.out.printf("Deposited: %.2f.New Balance: %.2f%n", depositAmount, account.getBalance());
                         } else {
                             System.out.println("Invalid deposit amount. Please enter a positive number with up to two decimal places.");
@@ -89,7 +88,6 @@ public class Main {
                         System.out.println("Invalid amount. Please enter a valid number.");
                     } else {
                         if (account.withdraw(withdrawAmount)){
-                            Transaction.transactions.add(new Transaction(TransactionType.WITHDRAWAL, withdrawAmount, account.getBalance()));
                             System.out.printf("Withdrew: %.2f. New Balance: %.2f%n", withdrawAmount, account.getBalance());
                         } else {
                             System.out.println("Invalid withdrawal amount or insufficient funds. Please enter a positive number that does not exceed your current balance.");

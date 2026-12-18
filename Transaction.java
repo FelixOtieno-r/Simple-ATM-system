@@ -1,14 +1,11 @@
 import java.math.BigDecimal;
-import java.util.ArrayList;
+
 
 public class Transaction {
     /*final since Transaction history is a fact and cannot change, enum to allow no room for typos like "Depositt" */
     private final BigDecimal amount;
     private final BigDecimal balanceAfter;
     private final TransactionType type;
-    
-    static ArrayList<Transaction> transactions = new ArrayList<>();
-
 
     public Transaction(TransactionType type, BigDecimal amount, BigDecimal balanceAfter) {
         this.type = type;
