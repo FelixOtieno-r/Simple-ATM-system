@@ -1,9 +1,11 @@
 import java.math.BigDecimal;
-
+import java.util.ArrayList;
+import java.util.List;
 
 public class BankAccount {
     private BigDecimal balance;
     final private String pin;
+    private final List<Transaction> history = new ArrayList<>();
 
     public BankAccount(BigDecimal initialBalance, String pin) {
         this.balance = initialBalance;
@@ -30,6 +32,7 @@ public class BankAccount {
             return false; // Invalid deposit amount
         }
         balance = balance.add(amount);
+        history.add(new Transaction(TransactionType.DEPOSIT, amount, balance));
         return true;
     }
 
@@ -41,7 +44,14 @@ public class BankAccount {
             return false; // Insufficient funds
         }
         balance = balance.subtract(amount);
+        history.add(new Transaction(TransactionType.WITHDRAWAL, amount, balance));
         return true;
       
     }
+
+    public List<Transaction> getLastTransaction(int count){
+        int start = Math.max(0, history.size() - count);
+        return new ArrayList<>(history.subList(start, history.size())); // Outside code shouldn't modify the history
+    }
+
 }

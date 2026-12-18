@@ -2,6 +2,7 @@ import java.math.BigDecimal;
 import java.util.Scanner;
 
 
+
 public class Main {
 
     // Validates and reads a BigDecimal amount from user input
@@ -69,7 +70,7 @@ public class Main {
                         input.nextLine();
                     } else {
                         if (account.deposit(depositAmount)){
-                            Transaction.transactions.add(new Transaction("Deposit", depositAmount, account.getBalance()));
+                            Transaction.transactions.add(new Transaction(TransactionType.DEPOSIT, depositAmount, account.getBalance()));
                             System.out.printf("Deposited: %.2f.New Balance: %.2f%n", depositAmount, account.getBalance());
                         }
                     }
@@ -82,7 +83,7 @@ public class Main {
                         input.nextLine();
                     } else {
                         if (account.withdraw(withdrawAmount)){
-                            Transaction.transactions.add(new Transaction("Withdrawal", withdrawAmount, account.getBalance()));
+                            Transaction.transactions.add(new Transaction(TransactionType.WITHDRAWAL, withdrawAmount, account.getBalance()));
                             System.out.printf("Withdrew: %.2f. New Balance: %.2f%n", withdrawAmount, account.getBalance());
                         }
                     }

@@ -2,17 +2,29 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 
 public class Transaction {
-    private String type;
-    private BigDecimal amount;
-    private BigDecimal balanceAfter;
+    /*final since Transaction history is a fact and cannot change, enum to allow no room for typos like "Depositt" */
+    private final BigDecimal amount;
+    private final BigDecimal balanceAfter;
+    private final TransactionType type;
     
     static ArrayList<Transaction> transactions = new ArrayList<>();
 
 
-    public Transaction(String type, BigDecimal amount, BigDecimal balanceAfter) {
+    public Transaction(TransactionType type, BigDecimal amount, BigDecimal balanceAfter) {
         this.type = type;
         this.amount = amount;
         this.balanceAfter = balanceAfter;
+    }
+
+    // Getter methods
+    public TransactionType getType(){
+        return type;
+    }
+    public BigDecimal getAmount() {
+        return amount;
+    }
+    public BigDecimal getBalanceAfter() {
+        return balanceAfter;
     }
     
     @Override
