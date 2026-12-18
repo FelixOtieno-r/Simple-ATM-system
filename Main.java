@@ -73,11 +73,12 @@ public class Main {
                     if (depositAmount == null) {
                         System.out.println("Invalid amount. Please enter a valid number.");
                     } else {
-                        if (account.deposit(depositAmount)){
-                            System.out.printf("Deposited: KES %.2f. New Balance: KES %.2f%n", depositAmount, account.getBalance());
-                        } else {
-                            System.out.println("Invalid deposit amount. Please enter a positive number with up to two decimal places.");
-                        }
+                       try {
+                            account.deposit(depositAmount);
+                            System.out.println("Deposited: KES " + depositAmount + ". New Balance: KES " + account.getBalance());
+                       } catch (InvalidAmountException e) {
+                           System.out.println("Deposit failed: " + e.getMessage());
+                       }
                     }
                     break;
 
@@ -87,10 +88,13 @@ public class Main {
                     if (withdrawAmount == null) {
                         System.out.println("Invalid amount. Please enter a valid number.");
                     } else {
-                        if (account.withdraw(withdrawAmount)){
-                            System.out.printf("Withdrew: KES %.2f. New Balance: KES %.2f%n", withdrawAmount, account.getBalance());
-                        } else {
-                            System.out.println("Invalid withdrawal amount or insufficient funds. Please enter a positive number that does not exceed your current balance.");
+                        try {
+                            account.withdraw(withdrawAmount);
+                            System.out.println("Withdrew: KES " + withdrawAmount + ". New Balance: KES " + account.getBalance());
+                        } catch (InvalidAmountException e) {
+                            System.out.println("Withdrawal failed: " + e.getMessage());
+                        } catch (InsufficientFundsException e) {
+                            System.out.println("Withdrawal failed: " + e.getMessage());
                         }
                     }
                     break;
