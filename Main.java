@@ -1,5 +1,6 @@
 import java.math.BigDecimal;
 import java.util.Scanner;
+import java.util.List;
 
 
 
@@ -65,6 +66,7 @@ public class Main {
                 case 1:
                     System.out.println("Your current balance is: KES " + account.getBalance());
                     break;
+
                 case 2:
                     System.out.print("Enter the amount to deposit: ");
                     BigDecimal depositAmount = readAmount(input);
@@ -80,6 +82,7 @@ public class Main {
                         }
                     }
                     break;
+
                 case 3:
                     System.out.print("Enter the amount to withdraw: ");
                     BigDecimal withdrawAmount = readAmount(input);
@@ -95,13 +98,14 @@ public class Main {
                         }
                     }
                     break;
+
                 case 4:
                     System.out.println("        Transaction History     ");
-                    
-                    if (Transaction.transactions.isEmpty()){
-                        System.out.println("No transaction history found.");
+                    List<Transaction> recent = account.getLastTransaction(5);
+                    if (recent.isEmpty()){
+                        System.out.println("No transactions yet.");
                     } else {
-                        for (Transaction t : Transaction.transactions){
+                        for (Transaction t: recent){
                             System.out.println(t);
                         }
                     }
