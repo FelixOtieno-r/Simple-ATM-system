@@ -26,6 +26,11 @@ public class Transaction {
     
     @Override
     public String toString() {
+        /* if (type == TransactionType.TRANSFER){
+            return String.format("%-10s |Amount : %-10s |New Balance : %-10s", type, amount, receiver, balanceAfter);
+        } else {
+            return String.format("%-10s |Amount : %-10s |New Balance : %-10s", type, amount, balanceAfter);
+        } */
         return String.format("%-10s |Amount : %-10s |New Balance : %-10s", type, amount, balanceAfter);
     }
 

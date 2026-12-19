@@ -7,7 +7,7 @@ public class BankAccount {
     private BigDecimal balance;
     private final String pin;
     private final List<Transaction> history = new ArrayList<>();
-
+   
     public BankAccount(BigDecimal initialBalance, String pin) {
         // Ensure the initial balance is not negative.
         if (initialBalance == null || initialBalance.compareTo(BigDecimal.ZERO) < 0) {
@@ -44,12 +44,24 @@ public class BankAccount {
         if (!isValidAmount(amount)) {
             throw new InvalidAmountException("Invalid withdrawal amount.");
         }
+        // checks if the amount is more than the balance.
         if (amount.compareTo(balance) > 0) {
             throw new InsufficientFundsException("Insufficient funds for withdrawal.");
         }
         balance = balance.subtract(amount);
         history.add(new Transaction(TransactionType.WITHDRAWAL, amount, balance));      
     }
+
+    /* public void transfer(BigDecimal amount, BankAccount receiver) throws InvalidAmountException, InsufficientFundsException{
+        if (!isValidAmount(amount)) {
+            throw new InvalidAmountException("Invalid transfer amount.");
+        }
+        if (amount.compareTo(balance) > 0) {
+            throw new InsufficientFundsException("Insufficient funds for transfer.");
+        }
+        balance = balance.subtract(amount);
+        history.add(new Transaction(TransactionType.TRANSFER, amount, balance));
+    } */
 
     public List<Transaction> getLastTransactions(int count){
         int start = Math.max(0, history.size() - count);
