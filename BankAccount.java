@@ -1,5 +1,6 @@
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+///import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -7,6 +8,7 @@ public class BankAccount {
     private BigDecimal balance;
     private final String pin;
     private final List<Transaction> history = new ArrayList<>();
+    ///public final String accountNumber;
    
     public BankAccount(BigDecimal initialBalance, String pin) {
         // Ensure the initial balance is not negative.
@@ -15,7 +17,18 @@ public class BankAccount {
         }
         this.balance = initialBalance.setScale(2, RoundingMode.HALF_UP); // Ensure two decimal places
         this.pin = pin;
+        ///this.accountNumber = generateAccountNumber(10); // Generate a 10-digit account number
     }
+
+    /* private String generateAccountNumber(int length) {
+        // Generate a random account number of the specified length
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < length; i++) {
+            int digit = new SecureRandom().nextInt(10); // Random digit between 0 and 9
+            sb.append(digit);  
+        }
+        return sb.toString();
+    } */
 
     public boolean verifyPin(String inputPin) {
         return this.pin.equals(inputPin);
