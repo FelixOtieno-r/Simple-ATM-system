@@ -1,6 +1,5 @@
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-///import java.security.SecureRandom;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -8,28 +7,22 @@ public class BankAccount {
     private BigDecimal balance;
     private final String pin;
     private final List<Transaction> history = new ArrayList<>();
-    ///public final String accountNumber;
+    private final String accountNumber;
+    private final String ownerName;
    
-    public BankAccount(BigDecimal initialBalance, String pin) {
+    public BankAccount(String accountNumber, String ownerName, BigDecimal initialBalance, String pin) {
         // Ensure the initial balance is not negative.
         if (initialBalance == null || initialBalance.compareTo(BigDecimal.ZERO) < 0) {
             throw new IllegalArgumentException("Initial balance cannot be negative.");
         }
+        this.accountNumber = accountNumber;
+        this.ownerName = ownerName;
         this.balance = initialBalance.setScale(2, RoundingMode.HALF_UP); // Ensure two decimal places
         this.pin = pin;
-        ///this.accountNumber = generateAccountNumber(10); // Generate a 10-digit account number
+        
     }
 
-    /* private String generateAccountNumber(int length) {
-        // Generate a random account number of the specified length
-        StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < length; i++) {
-            int digit = new SecureRandom().nextInt(10); // Random digit between 0 and 9
-            sb.append(digit);  
-        }
-        return sb.toString();
-    } */
-
+   
     public boolean verifyPin(String inputPin) {
         return this.pin.equals(inputPin);
     }
@@ -39,6 +32,14 @@ public class BankAccount {
             && amount.compareTo(BigDecimal.ZERO) > 0 
             && amount.stripTrailingZeros().scale() <= 2;
 
+    }
+
+    public String getAccountNumber(){
+        return accountNumber;
+    }
+
+    public String getOwnerName(){
+        return ownerName;
     }
 
     public BigDecimal getBalance(){
