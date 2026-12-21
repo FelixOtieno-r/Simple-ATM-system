@@ -8,14 +8,18 @@ public class Bank {
     private int nextAccountNumber = 1001;
 
     public BankAccount openAccount(String ownerName, BigDecimal initialBalance, String pin) {
-        // TO DO
-        // 1. build an account number like "ACC1001" from nextAccountNumber, then increase the counter
-        // 2. create the BankAccount
-        // 3. store it in the map with accounts.put(accountNumber, account)
-        // 4. return it
+        String accountNumber = "ACC" + nextAccountNumber++;
+        BankAccount account = new BankAccount(accountNumber, ownerName, initialBalance, pin);
+        accounts.put(accountNumber, account);
+        return account;
     }
 
     public BankAccount findAccount(String accountNumber) throws AccountNotFoundException {
         // get it from the map; if the result is null, throw AccountNotFoundException
+        BankAccount account = accounts.get(accountNumber);
+        if (account == null) {
+            throw new AccountNotFoundException("Account not found" + accountNumber);
+        }
+        return account;
     }
 }

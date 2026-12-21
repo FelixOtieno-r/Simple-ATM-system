@@ -20,7 +20,7 @@ public class Main {
 
     public static void main(String[] args){
         Scanner input = new Scanner(System.in);
-        BankAccount account = new BankAccount(new BigDecimal("50000.00"), "1234");
+        BankAccount account = new BankAccount(null, null, new BigDecimal("50000.00"), "1234");
         
         // Verify PIN with a maximum of 3 attempts
         boolean authenticated = false;
