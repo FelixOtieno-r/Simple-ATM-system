@@ -18,7 +18,7 @@ public class Bank {
         // get it from the map; if the result is null, throw AccountNotFoundException
         BankAccount account = accounts.get(accountNumber);
         if (account == null) {
-            throw new AccountNotFoundException("Account not found" + accountNumber);
+            throw new AccountNotFoundException("Account not found " + accountNumber);
         }
         return account;
     }

@@ -5,6 +5,8 @@ import java.util.List;
 
 
 public class Main {
+    
+
 
     // Validates and reads a BigDecimal amount from user input
     private static BigDecimal readAmount(Scanner input) {
@@ -20,10 +22,25 @@ public class Main {
 
     public static void main(String[] args){
         Scanner input = new Scanner(System.in);
-        BankAccount account = new BankAccount(null, null, new BigDecimal("50000.00"), "1234");
+        Bank bank = new Bank();
+        bank.openAccount("Alice",new BigDecimal("50000.00"), "1234");
+        bank.openAccount("Brian",new BigDecimal("2000.00"), "4321");
         
-        // Verify PIN with a maximum of 3 attempts
         boolean authenticated = false;
+
+        BankAccount account = null;
+
+        System.out.println("Enter  your account number :");
+        String accountNumber = input.nextLine().trim();
+        try{
+            account = bank.findAccount(accountNumber);
+        }catch (AccountNotFoundException e) {
+            System.out.println(e.getMessage());
+            input.close();
+            return; // Returns the account back to BankAccount account (which is null)
+        }
+
+        // Verify PIN with a maximum of 3 attempts
         for (int attempts = 3; attempts > 0; attempts --){
             System.out.println("Enter your 4-digit pin: ");
             String enteredPin = input.nextLine().trim();
